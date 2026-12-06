@@ -7,17 +7,19 @@
 * `df -h` :disk free and human-readable.
 * `find ~ /data -iname "*jug*" 2>/dev/null` :
 
-```bash
+```
 -iname :Means "case-insensitive name", matching filenames regardless of uppercase or lowercase letters, 
 "*jug*" :The search pattern, where * acts as a wildcard for any characters before or after "jug",
 2>/dev/null :because / includes protected Ubuntu system folders, your screen will fill up with Permission denied lines unless you add 2>/dev/null at the end:.
 ```
-* `lsblk` :to list connected storage drives.
-*
 
 ## Python Virtual Environments
-* Create `.venv`: `python3 -m venv .venv`
-* Activate: `source .venv/bin/activate`
+* `python3 --version`	Check Python version
+* `sudo apt install python3-venv`	Install virtual environment support,(Tip: You can add -y at the end to automatically say "yes" to the installation prompt.)
+* `cd /data/python_test`	Enter your project folder
+* `python3 -m venv .venv`	Create a virtual environment
+* `source .venv/bin/activate`	Activate the environment
+* `python -m pip install --upgrade pip`	Upgrade pip
 * Deactivate: `deactivate`
 * Install package: `pip install package_name`
 * Check your Python interpreter: `which python`
@@ -27,7 +29,7 @@
 
 
 ## Multi-Line Commands (Example)
-```bash
+```
 # Use triple backticks with 'bash' for multi-line scripts
 cd ~/my_project
 source .venv/bin/activate
@@ -45,7 +47,7 @@ python3 main.py
 
 ## VSC Essential Markdown Features (For Cleaner Notes)
 
-```bash
+```
 # Beyond headings, lists, and code blocks, these basic tools from the Markdown Guide Cheat Sheet help highlight warnings and separate sections:
 • Bold and Italic. Wrap text in double asterisks for **bold** (key terms) or single asterisks for *italic* (notes or side comments).
 • Blockquotes. Start a line with >  to create a highlighted callout box for important warnings or tips.
@@ -55,9 +57,63 @@ python3 main.py
 ``` 
 
 ## Ubuntu Hotkey :
+
 * `Super(windows) + D` hides (minimizes) all open windows to show your desktop.
 * `Ctrl + D` is an active shortcut (most commonly used to exit the terminal).
 * `Ctrl + L` Enter a folder path
+
+## Install SSD testing tools
+* `sudo apt update`
+* `sudo apt install hdparm fio smartmontools nvme-cli` 
+```
+• hdparm: Quick, single-threaded read-speed testing and drive parameter inspection (great for a fast baseline check, though limited on NVMe drives).
+• fio (Flexible I/O Tester): The industry-standard storage benchmarking tool. Unlike hdparm or dd, fio tests multi-queue, random, and sequential read/write speeds (IOPS and throughput) to show your NVMe SSD's true maximum performance.
+• smartmontools: Provides smartctl, which reads SMART (Self-Monitoring, Analysis, and Reporting Technology) health data across all drive types (SATA SSDs, traditional spinning HDDs, and NVMe drives) to predict hardware failure.
+• nvme-cli: The specialized NVMe management suite (nvme), giving you deeper NVMe-specific health logs, firmware tools, and controller details than smartctl alone.
+```
+## Check SSD information:
+* `lsblk`	Identify SSD
+* `df -h`	Check storage capacity
+* `du -sh /data/*` 	Check individual folder sizes
+* `sudo nvme list`	Identify NVMe SSD
+* `sudo nvme smart-log /dev/nvme0n1`	Check SSD health
+* `which nvme`	Check executable location
+
+## Check audio devices:
+* `wpctl status`	Check PipeWire audio devices and the current default audio output.
+* `aplay -l`	List available hardware audio playback devices.
+* `pactl list short sinks`	List available audio outputs, including HDMI speakers.
+* `speaker-test -c 2 -t wav`	Test left and right speakers using voice audio. Press *Ctrl + C to stop.
+* `gnome-control-center sound`	Open Ubuntu sound settings.
+* `nvidia-smi`	Check NVIDIA GPU information and driver status.
+```
+Command arguments:
+- -l: List playback hardware devices.
+- -c 2: Use two audio channels (left and right).
+- -t wav: Use WAV audio for speaker testing.
+- sinks: Audio output devices.
+```
+
+## Install Mandarin Chinese Keyboard on Ubuntu 24.04:
+* `sudo apt update`
+* `sudo apt install fcitx5 fcitx5-chewing fcitx5-config-qt`
+```
+fcitx5:	Input method framework
+fcitx5-chewing:	Traditional Chinese Zhuyin input method
+fcitx5-config-qt:	Graphical input method configuration tool
+
+Command	Function
+fcitx5:	Start Fcitx5
+fcitx5 -r:	Restart Fcitx5
+fcitx5-configtool:	Open input method settings
+fcitx5-diagnose:	Diagnose input method problems
+fcitx5-remote:	Check input method status
+fcitx5-remote -t:	Toggle input method
+```
+* `im-config -n fcitx5`:	Set Fcitx5 as the default
+* `echo $XDG_SESSION_TYPE`:	Check X11 or Wayland
+* `fcitx5-configtool` Configure the Chinese keyboard
+
 
 
 ## Vsc Hotkey :
@@ -83,3 +139,12 @@ python3 main.py
 * `git clone https://github.com` : To download a GitHub repository.
 * `git clone https://github.com ~/Desktop/NewFolderName` :You can also use this to rename the downloaded folder 
    at the same time.
+
+## Git commands to memorize:
+* `git status`:	Check file changes
+* `git add .`:	Stage all new and changed files
+* `git commit -m`: "Update notes"	Save changes locally
+* `git push`:	Upload commits to GitHub
+* `git pull`:	Download and integrate changes from GitHub
+* `git log --oneline`:	View commit history
+* `git remote -v`:Check the connected repository
