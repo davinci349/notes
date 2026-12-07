@@ -158,16 +158,35 @@ fcitx5-remote -t:	Toggle input method
 * `git remote -v`:Check the connected repository
 
 
-## GIt forget to pull first:
-* cd /data/notes
-* `git status`: Check your current changes
-* `git stash -u`: Temporarily save uncommitted work
-* `git pull --ff-only`: git pull --ff-only
-* `git stash pop` : Restore temporarily saved work
-* `git stash list`: Show temporarily saved work
-* `git diff`: View unstaged modifications
-* `git diff command.md`: check your restored changes, command.md is the file name
-* `git add command.md`: When you finish editing, run
-* `git commit -m "Update NTNU VPN commands"`: 
-* `git push`: Upload to GitHub
-* `git status`: Finally, verify
+
+
+## Git — What to do if you forget to pull before editing
+
+### 1. Save your local changes and update the repository
+
+- `cd /data/notes`: Navigate to the notes repository.
+- `git status`: Check the current repository status and local changes.
+- `git stash -u`: Temporarily save uncommitted changes, including untracked files.
+- `git pull --ff-only`: Pull the latest changes from GitHub without creating a merge commit.
+- `git stash pop`: Restore the temporarily saved changes after a successful pull.
+
+### 2. Check your changes (optional)
+
+- `git stash list`: List all saved stashes.
+- `git diff`: View unstaged modifications.
+- `git diff command.md`: View unstaged modifications in a specific file (`command.md`).
+
+### 3. Commit and upload your changes
+
+When you finish editing, run:
+
+- `git add command.md`: Stage the changes in `command.md` for the next commit.
+- `git commit -m "Update NTNU VPN commands"`: Save the staged changes to the local Git repository with a descriptive commit message.
+- `git push`: Upload local commits to GitHub.
+- `git status`: Verify the final repository status.
+
+### Important notes
+
+- If `git pull --ff-only` fails, resolve the issue before running `git stash pop`.
+- If `git stash pop` causes merge conflicts, resolve them before committing.
+- Always run `git pull` before starting to edit files on another computer.
