@@ -37,11 +37,18 @@ python3 main.py
 ```
 
 ## NTNU VPN Connectton 
-* Action	Command
-* Connect VPN	:`f5fpc --start --host https://vpn.ntnu.edu.tw/`
-* Check VPN status	:`f5fpc --info`
-* Disconnect VPN	:`f5fpc --stop`
+* Check whether F5 VPN is already installed: `which f5fpc`
+* Check the downloaded file: `ls -lh | grep -i f5`
+* show only .deb files: `ls -lh *.deb`
+* Install the package: `sudo apt install ./linux_f5cli.x86_64.deb`
+* Connect VPN	:`f5fpc -s -t https://vpn.ntnu.edu.tw/`
+* Check VPN status	:`f5fpc -i`
+* Disconnect VPN	:`f5fpc -o`
 * Check VPN interface	:`ip -br addr`
+```
+If you see something similar to:tun0    UNKNOWN    140.122.xx.xx
+and the F5 status is established, your VPN is successfully connected.
+```
 * Check network routes	:`ip route`
 
 
@@ -141,10 +148,26 @@ fcitx5-remote -t:	Toggle input method
    at the same time.
 
 ## Git commands to memorize:
-* `git status`:	Check file changes
-* `git add .`:	Stage all new and changed files
-* `git commit -m`: "Update notes"	Save changes locally
-* `git push`:	Upload commits to GitHub
-* `git pull`:	Download and integrate changes from GitHub
+* Before editing	`git pull`
+* Start working	> Edit files in VS Code
+* After editing	`git status`
+* Stage changes	`git add .`
+* Save changes locally	`git commit -m "XXX Update notes"` 
+* Upload to GitHub	`git push`
 * `git log --oneline`:	View commit history
 * `git remote -v`:Check the connected repository
+
+
+## GIt forget to pull first:
+* cd /data/notes
+* `git status`: Check your current changes
+* `git stash -u`: Temporarily save uncommitted work
+* `git pull --ff-only`: git pull --ff-only
+* `git stash pop` : Restore temporarily saved work
+* `git stash list`: Show temporarily saved work
+* `git diff`: View unstaged modifications
+* `git diff command.md`: check your restored changes, command.md is the file name
+* `git add command.md`: When you finish editing, run
+* `git commit -m "Update NTNU VPN commands"`: 
+* `git push`: Upload to GitHub
+* `git status`: Finally, verify
