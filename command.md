@@ -136,7 +136,7 @@ fcitx5-remote -t:	Toggle input method
 * `virsh -c qemu:///session list --all` : Virtual Shell, --connect, Check your virtual machine's status.
 
 
-## GitHub :
+## GitHub install:
 
 * `sudo apt update` :refreshes your local list of available software packages.
 * `sudo apt install git -y` :automatically download and install Git with administrator privileges without
@@ -148,7 +148,10 @@ fcitx5-remote -t:	Toggle input method
    at the same time.
 
 ## Git commands to memorize:
-* Before editing	`git pull`
+* Before editing
+* `git status`
+* `git pull --ff-only`
+* `git status`
 * Start working	> Edit files in VS Code
 * After editing	`git status`
 * Stage changes	`git add .`
@@ -156,8 +159,6 @@ fcitx5-remote -t:	Toggle input method
 * Upload to GitHub	`git push`
 * `git log --oneline`:	View commit history
 * `git remote -v`:Check the connected repository
-
-
 
 
 ## Git — What to do if you forget to pull before editing
@@ -190,3 +191,17 @@ When you finish editing, run:
 - If `git pull --ff-only` fails, resolve the issue before running `git stash pop`.
 - If `git stash pop` causes merge conflicts, resolve them before committing.
 - Always run `git pull` before starting to edit files on another computer.
+
+
+## blender 
+* blender-4.5.9-linux-x64.tar.xz :downloaded filename
+* `cd ~/Downloads`
+* `ls -lh | grep -i blender` :Check the filename
+* `tar -xf blender-4.5.9-linux-x64.tar.xz` :Extract Blender
+```
+• tar: The standard Linux command-line utility for archiving and extracting files.
+• -x: Extract files from an archive.
+• -f: File, specifying that the next argument is the target archive filename (modern versions of tar automatically detect .xz compression, so you don't need to explicitly add the -J flag).
+```
+* `cd blender-4.5.9-linux-x64` :Navigate into the extracted folder
+* `./blender` : launch blender directly
