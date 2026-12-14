@@ -67,7 +67,8 @@ and the F5 status is established, your VPN is successfully connected.
 
 * `Super(windows) + D` hides (minimizes) all open windows to show your desktop.
 * `Ctrl + D` is an active shortcut (most commonly used to exit the terminal).
-* `Ctrl + L` Enter a folder path
+
+
 
 ## Install SSD testing tools
 * `sudo apt update`
@@ -122,11 +123,6 @@ fcitx5-remote -t:	Toggle input method
 * `fcitx5-configtool` Configure the Chinese keyboard
 
 
-
-## Vsc Hotkey :
-* `Ctrl + Shift +V` : preview
-
-
 ## Virtual Machine (VM) :
 
 * `gnome-boxes` :This opens GNOME Boxes.
@@ -145,11 +141,8 @@ fcitx5-remote -t:	Toggle input method
 
 * `cd ~/Desktop/Projects` : change directory.
 * `git clone https://github.com` : To download a GitHub repository.
-* `git clone https://github.com ~/Desktop/NewFolderName` :You can also use this to rename the downloaded folder 
-   at the same time.
+* `git clone https://github.com ~/Desktop/NewFolderName`: downloads a project from GitHub and simultaneously chooses both the location where it gets saved and the new name for the folder.
 
-
-## 
 
 ## Before editing Git commands to memorize:
 * Before editing
@@ -165,7 +158,7 @@ fcitx5-remote -t:	Toggle input method
 * `git remote -v`:Check the connected repository
 
 
-## Git — What to do if you forget to pull before editing
+## Git : forgot to pull before editing
 
 Phase 1: Get the Latest Updates (Before Editing)
 * 1. `cd /data/notes` — Go to your notes folder.
@@ -184,12 +177,6 @@ Phase 3: Save & Upload Your Work (After Editing)
 * 8. `git commit` -m "update notes" — Take a permanent snapshot with a short message.
 * 9. `git push` — Upload your snapshot to GitHub
 
-### Important notes
-
-- If `git pull --ff-only` fails, resolve the issue before running `git stash pop`.
-- If `git stash pop` causes merge conflicts, resolve them before committing.
-- Always run `git pull` before starting to edit files on another computer.
-
 
 ## blender install
 * blender-4.5.9-linux-x64.tar.xz :downloaded filename
@@ -203,3 +190,15 @@ Phase 3: Save & Upload Your Work (After Editing)
 ```
 * `cd blender-4.5.9-linux-x64` :Navigate into the extracted folder
 * `./blender` : launch blender directly
+
+
+## latex: Useful keyboard shortcuts
+* Ctrl + S	:Save document
+* Ctrl + Alt + B	:Compile LaTeX
+* Ctrl + Alt + V	:Preview PDF
+* Ctrl + Shift + G	:Open Git Source Control
+* Ctrl + Shift + P	:Open Command Palette
+
+
+## Reference management	Zotero:
+
