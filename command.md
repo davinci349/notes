@@ -142,6 +142,7 @@ fcitx5-remote -t:	Toggle input method
 * `sudo apt install git -y` :automatically download and install Git with administrator privileges without
    asking for confirmation.
 * `git --version` :checks if Git is installed and displays its version number.   
+
 * `cd ~/Desktop/Projects` : change directory.
 * `git clone https://github.com` : To download a GitHub repository.
 * `git clone https://github.com ~/Desktop/NewFolderName` :You can also use this to rename the downloaded folder 
@@ -166,28 +167,22 @@ fcitx5-remote -t:	Toggle input method
 
 ## Git — What to do if you forget to pull before editing
 
-### 1. Save your local changes and update the repository
+Phase 1: Get the Latest Updates (Before Editing)
+* 1. `cd /data/notes` — Go to your notes folder.
+* 2. `git status` — Check if you left any unsaved edits behind.
+* 3. `git stash` -u (Skip if git status says clean) — Hide any unsaved edits in the drawer.
+* 4. `git pull`--ff-only — Safely download the latest updates from GitHub.
+* 5. `git stash pop` (Skip if you didn't stash) — Put your edits back onto your desk.
 
-- `cd /data/notes`: Navigate to the notes repository.
-- `git status`: Check the current repository status and local changes.
-- `git stash -u`: Temporarily save uncommitted changes, including untracked files.
-- `git pull --ff-only`: Pull the latest changes from GitHub without creating a merge commit.
-- `git stash pop`: Restore the temporarily saved changes after a successful pull.
+Phase 2: Do Your Work
 
-### 2. Check your changes (optional)
+• Open your files, write, and edit your notes as usual.
 
-- `git stash list`: List all saved stashes.
-- `git diff`: View unstaged modifications.
-- `git diff command.md`: View unstaged modifications in a specific file (`command.md`).
-
-### 3. Commit and upload your changes
-
-When you finish editing, run:
-
-- `git add command.md`: Stage the changes in `command.md` for the next commit.
-- `git commit -m "Update NTNU VPN commands"`: Save the staged changes to the local Git repository with a descriptive commit message.
-- `git push`: Upload local commits to GitHub.
-- `git status`: Verify the final repository status.
+Phase 3: Save & Upload Your Work (After Editing)
+* 6. `git status` — Review which files you modified or added.
+* 7. `git add` . — Select all your changes to be saved.
+* 8. `git commit` -m "update notes" — Take a permanent snapshot with a short message.
+* 9. `git push` — Upload your snapshot to GitHub
 
 ### Important notes
 
