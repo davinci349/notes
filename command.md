@@ -19,6 +19,7 @@
 * `cd /data/python_test`	Enter your project folder
 * `python3 -m venv .venv`	Create a virtual environment
 * `source .venv/bin/activate`	Activate the environment
+* `python -m pip install -r requirements.txt` Install the required Python packages,as requirements.txt
 * `python -m pip install --upgrade pip`	Upgrade pip
 * Deactivate: `deactivate`
 * Install package: `pip install package_name`
@@ -53,7 +54,6 @@ and the F5 status is established, your VPN is successfully connected.
 
 
 ## VSC Essential Markdown Features (For Cleaner Notes)
-
 ```
 # Beyond headings, lists, and code blocks, these basic tools from the Markdown Guide Cheat Sheet help highlight warnings and separate sections:
 • Bold and Italic. Wrap text in double asterisks for **bold** (key terms) or single asterisks for *italic* (notes or side comments).
@@ -147,7 +147,10 @@ fcitx5-remote -t:	Toggle input method
 * `git clone https://github.com ~/Desktop/NewFolderName` :You can also use this to rename the downloaded folder 
    at the same time.
 
-## Git commands to memorize:
+
+## 
+
+## Before editing Git commands to memorize:
 * Before editing
 * `git status`
 * `git pull --ff-only`
@@ -193,7 +196,7 @@ When you finish editing, run:
 - Always run `git pull` before starting to edit files on another computer.
 
 
-## blender 
+## blender install
 * blender-4.5.9-linux-x64.tar.xz :downloaded filename
 * `cd ~/Downloads`
 * `ls -lh | grep -i blender` :Check the filename
