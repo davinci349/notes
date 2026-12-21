@@ -198,6 +198,7 @@ Phase 3: Save & Upload Your Work (After Editing)
 * Ctrl + Alt + V	:Preview PDF
 * Ctrl + Shift + G	:Open Git Source Control
 * Ctrl + Shift + P	:Open Command Palette
+* texcount -sub=section main.tex: calculate the total amount of words
 
 ## test
 
