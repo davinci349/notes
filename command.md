@@ -200,7 +200,8 @@ Phase 3: Save & Upload Your Work (After Editing)
 * Ctrl + Shift + P	:Open Command Palette
 * texcount -sub=section main.tex: calculate the total amount of words
 
-## test
+## Mujoco 
+* `python -m mujoco.viewer --mjcf=main_vertical.xml` : open the xml file. 
 
 
 ## Reference management	Zotero:
