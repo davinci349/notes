@@ -81,7 +81,10 @@ and the F5 status is established, your VPN is successfully connected.
 ```
 ## Check SSD information:
 * `lsblk`	Identify SSD
+* `lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINTS,MODEL` This will show your SSDs, partitions, and mount points.
 * `df -h`	Check storage capacity
+* `df -h / /data` hecks and displays the available and used disk space specifically for your root filesystem (/) and   
+                  your /data directory in a human-readable format.
 * `du -sh /data/*` 	Check individual folder sizes
 * `sudo nvme list`	Identify NVMe SSD
 * `sudo nvme smart-log /dev/nvme0n1`	Check SSD health
