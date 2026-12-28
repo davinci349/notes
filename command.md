@@ -64,9 +64,10 @@ and the F5 status is established, your VPN is successfully connected.
 ``` 
 
 ## Ubuntu Hotkey :
-
 * `Super(windows) + D` hides (minimizes) all open windows to show your desktop.
 * `Ctrl + D` is an active shortcut (most commonly used to exit the terminal).
+* `Ctrl + X`（^X Exit）
+* `Ctrl + O`（^O Write Out）
 
 
 
@@ -205,6 +206,7 @@ Phase 3: Save & Upload Your Work (After Editing)
 
 ## Mujoco 
 * `python -m mujoco.viewer --mjcf=main_vertical.xml` : open the xml file. 
+
 
 
 ## Reference management	Zotero:
