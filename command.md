@@ -63,12 +63,20 @@ and the F5 status is established, your VPN is successfully connected.
 • Task Lists. Use - [ ]  and - [x]
 ``` 
 
-## Ubuntu Hotkey :
+## Ubuntu :
 * `Super(windows) + D` hides (minimizes) all open windows to show your desktop.
 * `Ctrl + D` is an active shortcut (most commonly used to exit the terminal).
 * `Ctrl + X`（^X Exit）
 * `Ctrl + O`（^O Write Out）
-
+* `sudo snap set system refresh.retain=2` 
+  ``` 
+  This command limits how many old versions of Snap apps Ubuntu keeps on your disk.Sets the retention limit to 2 versions (your current active    
+  version plus 1 backup). By default, Ubuntu keeps 3 or more old revisions of every Snap app, which creates extra virtual disk mounts
+  ```
+* `systemd-analyze --user blame | head -n 15` This command lists the 15 slowest background services that launched after you 
+   logged into your desktop.
+* `time bash -i -c exit` This command measures exactly how fast your terminal shell starts up and loads your personal settings (~/.bashrc).
+* `systemd-analyze --user blame | head -n 15` This command lists the 15 slowest background services that launched after you logged into your desktop.
 
 
 ## Install SSD testing tools
